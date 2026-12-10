@@ -81,7 +81,8 @@ lua/smart-splits-backend-herdr/
 ├── resize.lua     # resize(), converting cells to herdr's split fractions
 └── health.lua     # :checkhealth body, under a header core emits
 herdr-plugin.toml          # the herdr half: plugin manifest
-scripts/herdr-navigate.sh  # the herdr half: what the key bindings run
+scripts/herdr-navigate.sh  # the herdr half: what the movement key bindings run
+scripts/herdr-resize.sh    # the herdr half: what the resize key bindings run
 tests/
 ├── fake_herdr.lua  # a fake herdr server, plugged in below the transport
 ├── helpers.lua

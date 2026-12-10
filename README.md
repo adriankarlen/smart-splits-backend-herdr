@@ -5,8 +5,8 @@ v3.
 
 One set of keys works across the Neovim/herdr boundary. `<C-hjkl>` moves through Neovim's windows until there are no
 more, then carries on through herdr's panes. At the outer edge of herdr, the movement keys can wrap around or create a
-new herdr pane, depending on what you set. From inside Neovim, `<M-hjkl>` also resizes the herdr pane once Neovim's
-window fills that direction.
+new herdr pane, depending on what you set. `<M-hjkl>` resizes Neovim's windows the same way, then the herdr pane once
+Neovim's window fills that direction.
 
 smart-splits.nvim included herdr support up to v2. v3 moved every multiplexer out into a separate plugin, and this
 plugin brings herdr support back, against the
@@ -131,6 +131,34 @@ command = "smart-splits-backend-herdr.right"
 description = "navigate right (neovim/herdr)"
 ```
 
+To resize with the same keys, bind the resize actions as well:
+
+```toml
+[[keys.command]]
+key = "alt+h"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.resize-left"
+description = "resize left (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+j"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.resize-down"
+description = "resize down (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+k"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.resize-up"
+description = "resize up (neovim/herdr)"
+
+[[keys.command]]
+key = "alt+l"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.resize-right"
+description = "resize right (neovim/herdr)"
+```
+
 Then reload herdr:
 
 ```sh
@@ -150,6 +178,16 @@ herdr's environment. The value is a regex, matched against the lower-cased foreg
 
 ```sh
 export SMART_SPLITS_HERDR_PASSTHROUGH_RE='^(lazygit|k9s)$'
+```
+
+The resize actions work the same way: a Neovim pane gets the key, any other pane is resized by herdr. They send
+`alt+h/j/k/l` into Neovim, so if you bound smart-splits.nvim's resize functions to other modifiers, set
+`SMART_SPLITS_HERDR_RESIZE_MODIFIERS` to match. In other panes they resize by `SMART_SPLITS_HERDR_RESIZE_AMOUNT` cells,
+3 by default:
+
+```sh
+export SMART_SPLITS_HERDR_RESIZE_MODIFIERS='ctrl+alt'   # for <C-M-hjkl> in Neovim
+export SMART_SPLITS_HERDR_RESIZE_AMOUNT=5
 ```
 
 ### Coming from smart-splits.nvim v2
@@ -207,9 +245,9 @@ pane may already fill that row or column on its own.
 ### Resizing
 
 smart-splits.nvim calls the backend only when the Neovim window already fills that axis. The backend then moves a
-border of its herdr pane towards the direction you pressed. This only works from inside Neovim: the herdr plugin does
-not handle resize keys. In other panes, use herdr's own `resize_mode` or `resize_pane_*` bindings. herdr measures resizes as a fraction of the split, so the
-backend reads the layout and converts smart-splits.nvim's cell count into that fraction.
+border of its herdr pane towards the direction you pressed. In other panes, the herdr plugin's resize actions do the
+same. herdr measures resizes as a fraction of the split, so both halves read the layout and convert the cell count into
+that fraction.
 
 ### Zoom
 

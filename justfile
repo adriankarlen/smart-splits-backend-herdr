@@ -35,7 +35,7 @@ test-integration: deps
 # Check formatting
 fmt-check:
     stylua --check lua tests
-    shfmt --indent 2 --case-indent --diff scripts/herdr-navigate.sh
+    shfmt --indent 2 --case-indent --diff scripts/herdr-navigate.sh scripts/herdr-resize.sh
     yamlfmt -gitignore_excludes -dry .
     prettier --check "**/*.{json,jsonc}"
     tombi format --offline --check .
@@ -44,7 +44,7 @@ fmt-check:
 # Format code
 fmt:
     stylua lua tests
-    shfmt --indent 2 --case-indent --write scripts/herdr-navigate.sh
+    shfmt --indent 2 --case-indent --write scripts/herdr-navigate.sh scripts/herdr-resize.sh
     yamlfmt -gitignore_excludes .
     prettier --write "**/*.{json,jsonc}"
     tombi format --offline .
@@ -53,7 +53,7 @@ fmt:
 # Run linters
 lint:
     selene ./lua/ ./tests/
-    shellcheck scripts/herdr-navigate.sh
+    shellcheck scripts/herdr-navigate.sh scripts/herdr-resize.sh
     actionlint
     statix check
 
