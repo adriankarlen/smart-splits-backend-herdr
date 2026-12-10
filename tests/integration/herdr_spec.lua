@@ -291,4 +291,46 @@ describe_herdr('against a real herdr', function()
       assert.are.equal(2, navigate(pane, 'sideways'))
     end)
   end)
+
+  describe('herdr-resize.sh', function()
+    local script = vim.fn.getcwd() .. '/scripts/herdr-resize.sh'
+
+    ---@param pane string
+    ---@param direction string
+    ---@return integer code
+    local function resize(pane, direction)
+      local env = isolated_env()
+      env.HERDR_BIN_PATH = HERDR
+      env.HERDR_SOCKET_PATH = socket
+      env.HERDR_PANE_ID = pane
+      env.SMART_SPLITS_HERDR_RESIZE_AMOUNT = '6'
+      local result = vim.system({ 'bash', script, direction }, { env = env, clear_env = true, timeout = 10000 }):wait()
+      return result.code
+    end
+
+    it('resizes a shell pane by roughly the number of cells asked for', function()
+      local pane = fresh_tab()
+      split(pane)
+      local before = rect(pane, pane).width
+      assert.are.equal(0, resize(pane, 'right'))
+      local grown = rect(pane, pane).width
+      assert.is_true(math.abs(grown - before - 6) <= 1, ('grew by %d'):format(grown - before))
+      assert.are.equal(0, resize(pane, 'left'))
+      assert.is_true(math.abs(rect(pane, pane).width - before) <= 1)
+    end)
+
+    it('measures against the split the border belongs to', function()
+      local pane = fresh_tab()
+      local inner = split(split(pane))
+      local before = rect(pane, inner).width
+      assert.are.equal(0, resize(inner, 'left'))
+      local grown = rect(pane, inner).width
+      assert.is_true(math.abs(grown - before - 6) <= 1, ('grew by %d'):format(grown - before))
+    end)
+
+    it('rejects unknown directions', function()
+      local pane = fresh_tab()
+      assert.are.equal(2, resize(pane, 'sideways'))
+    end)
+  end)
 end)

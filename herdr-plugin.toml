@@ -2,7 +2,7 @@ id = "smart-splits-backend-herdr"
 name = "smart-splits-backend-herdr"
 version = "0.1.0"
 min_herdr_version = "0.7.0"
-description = "Seamless navigation across herdr panes and Neovim splits, for smart-splits.nvim v3"
+description = "Seamless navigation and resizing across herdr panes and Neovim splits, for smart-splits.nvim v3"
 platforms = ["linux", "macos"]
 
 # One action per direction. Bind them in herdr's config.toml (see README):
@@ -12,7 +12,8 @@ platforms = ["linux", "macos"]
 #   type = "plugin_action"
 #   command = "smart-splits-backend-herdr.left"
 #
-# and likewise for ctrl+j/k/l with the down/up/right actions.
+# and likewise for ctrl+j/k/l with the down/up/right actions, and alt+h/j/k/l
+# with the resize-left/down/up/right actions.
 
 [[actions]]
 id = "left"
@@ -37,3 +38,27 @@ id = "right"
 title = "Navigate right (Neovim/herdr)"
 contexts = ["global"]
 command = ["bash", "scripts/herdr-navigate.sh", "right"]
+
+[[actions]]
+id = "resize-left"
+title = "Resize left (Neovim/herdr)"
+contexts = ["global"]
+command = ["bash", "scripts/herdr-resize.sh", "left"]
+
+[[actions]]
+id = "resize-down"
+title = "Resize down (Neovim/herdr)"
+contexts = ["global"]
+command = ["bash", "scripts/herdr-resize.sh", "down"]
+
+[[actions]]
+id = "resize-up"
+title = "Resize up (Neovim/herdr)"
+contexts = ["global"]
+command = ["bash", "scripts/herdr-resize.sh", "up"]
+
+[[actions]]
+id = "resize-right"
+title = "Resize right (Neovim/herdr)"
+contexts = ["global"]
+command = ["bash", "scripts/herdr-resize.sh", "right"]
